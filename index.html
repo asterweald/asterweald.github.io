@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asterweald</title>
+<meta name="description" content="Asterweald tells original stories through books, audiobooks, and film. Now showing: Forstruck, Episode One — The Sealed Room.">
+<link rel="canonical" href="https://asterweald.com/">
+<meta name="theme-color" content="#000005">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/img/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Asterweald">
+<meta property="og:title" content="Asterweald">
+<meta property="og:description" content="Original stories in books, audiobooks, and film.">
+<meta property="og:url" content="https://asterweald.com/">
+<meta property="og:image" content="https://asterweald.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Asterweald wordmark in gold over a teal, gold and violet nebula">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --night: #000005;
+    --panel: #07070f;
+    --line: #1c1a26;
+    --gold: #fed874;
+    --gold-soft: #d9b866;
+    --ink: #e9e4d6;
+    --muted: #a59f90;
+    --teal: #1f9c94;
+    --violet: #8a3fb0;
+    --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--night); }
+  body {
+    margin: 0;
+    background: var(--night);
+    color: var(--ink);
+    font: 1.125rem/1.65 Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--gold); text-underline-offset: 0.2em; }
+  a:hover { color: #fff1c4; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+  img { display: block; max-width: 100%; height: auto; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+
+  /* Hero: the banner at its own shape, so the wordmark is never cropped */
+  .hero { position: relative; }
+  .hero img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .hero::after {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 30%;
+    background: linear-gradient(to bottom, transparent, var(--night));
+    pointer-events: none;
+  }
+  .lede {
+    max-width: 40rem; margin: -0.5rem auto 0; padding: 0 1.5rem;
+    text-align: center; position: relative; z-index: 1;
+    font-family: var(--serif); font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+    color: var(--ink); letter-spacing: 0.01em; text-wrap: balance;
+  }
+
+  main { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: clamp(3.5rem, 8vw, 6rem) 0 0; }
+  h2 {
+    font-family: var(--serif); font-weight: normal; color: var(--gold);
+    text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.95rem;
+    margin: 0 0 1.75rem; text-align: center;
+  }
+  h2::after {
+    content: ""; display: block; width: 3rem; height: 1px; margin: 0.9rem auto 0;
+    background: linear-gradient(to right, var(--teal), var(--gold), var(--violet));
+  }
+  h3 { font-family: var(--serif); font-weight: normal; color: var(--gold); margin: 0; line-height: 1.25; }
+
+  /* Now showing */
+  .feature { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 52rem) { .feature { grid-template-columns: 1.35fr 1fr; gap: 3rem; } }
+  .player {
+    position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 6px;
+  }
+  .player a, .player button { position: absolute; inset: 0; display: block; padding: 0; border: 0; background: none; cursor: pointer; }
+  .player img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s; }
+  .player a:hover img, .player button:hover img { opacity: 0.85; }
+  .play {
+    position: absolute; left: 50%; top: 50%; width: 4.5rem; height: 4.5rem; transform: translate(-50%, -50%);
+    border-radius: 50%; background: rgba(0, 0, 5, 0.72); border: 1px solid var(--gold);
+    display: grid; place-items: center;
+  }
+  .play::before { content: ""; margin-left: 0.3rem; border-style: solid; border-width: 0.85rem 0 0.85rem 1.4rem; border-color: transparent transparent transparent var(--gold); }
+  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .feature-text h3 { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem); }
+  .episode { font-family: var(--serif); color: var(--muted); margin: 0.35rem 0 1.25rem; letter-spacing: 0.02em; }
+  .feature-text p { margin: 0 0 1rem; }
+  .credit { font-family: var(--serif); font-style: italic; color: var(--muted); }
+  .button {
+    display: inline-block; margin-top: 0.5rem; padding: 0.65rem 1.4rem;
+    border: 1px solid var(--gold); border-radius: 999px; text-decoration: none;
+    font-family: var(--serif); letter-spacing: 0.08em;
+  }
+  .button:hover { background: var(--gold); color: var(--night); }
+  .about { max-width: 44rem; margin: 2.5rem auto 0; padding-top: 2rem; border-top: 1px solid var(--line); color: var(--muted); text-align: center; }
+  .about p { margin: 0 0 0.75rem; text-wrap: pretty; }
+
+  /* Imprints */
+  .imprints { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .imprints li { text-align: center; }
+  .imprints img { width: 100%; max-width: 15rem; margin: 0 auto 0.75rem; border-radius: 6px; }
+  .imprints p { margin: 0; color: var(--muted); font-family: var(--serif); letter-spacing: 0.04em; }
+
+  /* Follow and contact */
+  .links { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; max-width: 46rem; }
+  .links a {
+    display: block; padding: 0.55rem 1.15rem; border: 1px solid var(--line); border-radius: 999px;
+    text-decoration: none; color: var(--ink); background: var(--panel);
+  }
+  .links a:hover { border-color: var(--gold); color: var(--gold); }
+  .links span { color: var(--muted); font-size: 0.9em; }
+  .contact { text-align: center; }
+  .contact p { margin: 0 0 0.5rem; color: var(--muted); }
+  .contact .mail { font-family: var(--serif); font-size: clamp(1.3rem, 1rem + 1.2vw, 1.75rem); letter-spacing: 0.02em; }
+
+  footer {
+    max-width: 68rem; margin: clamp(4rem, 9vw, 7rem) auto 0; padding: 2rem 1.5rem 3rem;
+    border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 0.9rem;
+  }
+  footer img { width: 5rem; margin: 0 auto 1rem; opacity: 0.9; }
+  footer p { margin: 0.25rem 0; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1 class="visually-hidden">Asterweald</h1>
+  <img src="/img/hero-1600.jpg"
+       srcset="/img/hero-960.jpg 960w, /img/hero-1600.jpg 1600w, /img/hero-2560.jpg 2560w"
+       sizes="100vw" width="1600" height="900"
+       alt="The Asterweald wordmark in gold, beneath a newborn star in a teal, gold and violet nebula">
+</header>
+<p class="lede">Original stories in books, audiobooks, and film.</p>
+
+<main>
+  <section aria-labelledby="now">
+    <h2 id="now">Now showing</h2>
+    <div class="feature">
+      <div class="player" id="player">
+        <a href="https://www.youtube.com/watch?v=AYq0q06dxY0" data-video="AYq0q06dxY0" aria-label="Play Forstruck, Episode One: The Sealed Room">
+          <img src="/img/forstruck-e01-1280.jpg"
+               srcset="/img/forstruck-e01-640.jpg 640w, /img/forstruck-e01-1280.jpg 1280w"
+               sizes="(min-width: 52rem) 38rem, 100vw" width="1280" height="720" loading="lazy"
+               alt="Forstruck, Episode One: a cellar and a ladder leading down into the dark">
+          <span class="play" aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="feature-text">
+        <h3>Forstruck</h3>
+        <p class="episode">Episode One — The Sealed Room</p>
+        <p>Every plan Audra has pulled says solid fill. Her radar says there’s a room. Then an anonymous email arrives with a map and an invitation to meet down there.</p>
+        <p class="credit">An Asterweald Studios production</p>
+        <a class="button" href="https://www.youtube.com/watch?v=AYq0q06dxY0">Watch on YouTube</a>
+      </div>
+    </div>
+    <div class="about">
+      <p>Engineer Audra Vaitkus has a knack for finding things buried beneath Baltimore. When a routine survey draws her into a hidden world of ancient magic, powerful families, and dangerous secrets, she discovers that some things were buried for a reason.</p>
+      <p>Forstruck is an urban fantasy series blending supernatural mystery, adventure, and romance.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="imprints">
+    <h2 id="imprints">Our imprints</h2>
+    <ul class="imprints">
+      <li>
+        <img src="/img/imprint-press.jpg" width="480" height="480" loading="lazy" alt="">
+        <h3 class="visually-hidden">Asterweald Press</h3>
+        <p>Novels and ebooks</p>
+      </li>
+      <li>
+        <img src="/img/imprint-audio.jpg" width="480" height="480" loading="lazy" alt="">
+        <h3 class="visually-hidden">Asterweald Audio</h3>
+        <p>Audiobooks and audio dramas</p>
+      </li>
+      <li>
+        <img src="/img/imprint-studios.jpg" width="480" height="480" loading="lazy" alt="">
+        <h3 class="visually-hidden">Asterweald Studios</h3>
+        <p>Films and episodic video</p>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="follow">
+    <h2 id="follow">Follow Asterweald</h2>
+    <ul class="links">
+      <li><a href="https://www.youtube.com/@Asterweald">YouTube <span>@Asterweald</span></a></li>
+      <li><a href="https://www.instagram.com/asterweald/">Instagram <span>@asterweald</span></a></li>
+      <li><a href="https://www.threads.com/@asterweald">Threads <span>@asterweald</span></a></li>
+      <li><a href="https://www.tiktok.com/@asterweald">TikTok <span>@asterweald</span></a></li>
+      <li><a href="https://bsky.app/profile/asterweald.com">Bluesky <span>@asterweald.com</span></a></li>
+      <li><a href="https://x.com/Asterweald">X <span>@Asterweald</span></a></li>
+      <li><a href="https://www.facebook.com/asterweald">Facebook <span>/asterweald</span></a></li>
+    </ul>
+  </section>
+
+  <section class="contact" aria-labelledby="contact">
+    <h2 id="contact">Get in touch</h2>
+    <p>Press, collaborations and everything else:</p>
+    <a class="mail" href="mailto:hello@asterweald.com">hello@asterweald.com</a>
+  </section>
+</main>
+
+<footer>
+  <img src="/img/emblem-512.png" width="512" height="512" loading="lazy" alt="">
+  <p>© 2026 Asterweald</p>
+  <p>This site sets no cookies and runs no tracking. The video loads from YouTube only when you press play.</p>
+</footer>
+
+<script>
+  // Swap the thumbnail for YouTube's privacy-enhanced player on the first click.
+  document.querySelectorAll("[data-video]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + link.dataset.video + "?autoplay=1&rel=0";
+      frame.title = "Forstruck, Episode One: The Sealed Room";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      link.replaceWith(frame);
+    });
+  });
+</script>
+</body>
+</html>
