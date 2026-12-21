@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://asterweald.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Asterweald wordmark in gold over a teal, gold and violet nebula">
+<meta property="og:image:alt" content="The Asterweald wordmark in gold over a teal, gold, and violet nebula">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
@@ -66,6 +66,7 @@
   }
   @keyframes drift { to { background-position: 340px 0, -420px 0, 520px 0, -380px 0, 460px 0, -300px 0, 560px 0, -260px 0, 480px 0, 0 0, 0 0, 0 0; } }
   @media (prefers-reduced-motion: reduce) { .sky { animation: none; } }
+
 
   .visually-hidden {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
@@ -130,9 +131,9 @@
   .about p { margin: 0 0 0.75rem; text-wrap: pretty; }
 
   /* Imprints */
-  .imprints { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .imprints { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(3, 1fr); }
   .imprints li { text-align: center; }
-  .imprints img { width: 100%; max-width: 15rem; margin: 0 auto 0.75rem; border-radius: 6px; }
+  .imprints img { width: 100%; max-width: 15rem; margin: 0 auto 0.75rem; border-radius: 6px; mix-blend-mode: lighten; }
   .imprints p { margin: 0; color: var(--muted); font-family: var(--serif); letter-spacing: 0.04em; }
 
   /* Follow and contact */
@@ -151,8 +152,26 @@
     max-width: 68rem; margin: clamp(4rem, 9vw, 7rem) auto 0; padding: 2rem 1.5rem 3rem;
     border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 0.9rem;
   }
-  footer img { width: 5rem; margin: 0 auto 1rem; opacity: 0.9; }
+  footer img { width: 5rem; margin: 0 auto 1rem; opacity: 0.9; mix-blend-mode: lighten; }
   footer p { margin: 0.25rem 0; }
+  /* Phones: a taller banner crop so the wordmark reads, and tighter spacing below it */
+  @media (max-width: 40rem) {
+    .hero img { aspect-ratio: 3 / 2; object-position: 50% 48%; }
+    body { font-size: 1.0625rem; }
+    .lede { margin-top: 0.25rem; padding: 0 1.25rem; }
+    main { padding: 0 1.25rem; }
+    section { padding-top: 3rem; }
+    h2 { margin-bottom: 1.25rem; }
+    .feature { gap: 1.25rem; }
+    .feature-text { text-align: center; }
+    .about { margin-top: 1.75rem; padding-top: 1.5rem; font-size: 1rem; }
+    .imprints { gap: 0.75rem; }
+    .imprints p { font-size: 0.8rem; line-height: 1.35; }
+    .links { gap: 0.5rem; }
+    .links a { padding: 0.5rem 0.95rem; font-size: 0.95rem; }
+    footer { margin-top: 3.5rem; padding: 1.75rem 1.25rem 2.5rem; font-size: 0.85rem; }
+    footer p { text-wrap: balance; }
+  }
 </style>
 </head>
 <body>
@@ -162,7 +181,7 @@
   <img src="/img/hero-1600.jpg"
        srcset="/img/hero-960.jpg 960w, /img/hero-1600.jpg 1600w, /img/hero-2560.jpg 2560w"
        sizes="100vw" width="1600" height="495"
-       alt="The Asterweald wordmark in gold, beneath a newborn star in a teal, gold and violet nebula">
+       alt="The Asterweald wordmark in gold, beneath a newborn star in a teal, gold, and violet nebula">
 </header>
 <p class="lede">Original stories in books, audiobooks, and film.</p>
 
@@ -229,7 +248,7 @@
 
   <section class="contact" aria-labelledby="contact">
     <h2 id="contact">Get in touch</h2>
-    <p>Press, collaborations and everything else:</p>
+    <p>Press, collaborations, and everything else</p>
     <a class="mail" href="mailto:hello@asterweald.com">hello@asterweald.com</a>
   </section>
 </main>
