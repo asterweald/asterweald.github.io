@@ -37,7 +37,6 @@
   html { background: var(--night); }
   body {
     margin: 0;
-    background: var(--night);
     color: var(--ink);
     font: 1.125rem/1.65 Georgia, "Times New Roman", serif;
     -webkit-font-smoothing: antialiased;
@@ -46,21 +45,42 @@
   a:hover { color: #fff1c4; }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
   img { display: block; max-width: 100%; height: auto; }
+  /* Night sky behind the whole page (from variant A) */
+  .sky {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 12%, #fff6 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 34% 72%, #fed87499 50%, transparent 51%),
+      radial-gradient(1px 1px at 88% 64%, #fff7 50%, transparent 51%),
+      radial-gradient(1px 1px at 56% 38%, #fff5 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 6% 88%, #fff6 50%, transparent 51%),
+      radial-gradient(1px 1px at 66% 90%, #fed87488 50%, transparent 51%),
+      radial-gradient(1px 1px at 24% 44%, #fff5 50%, transparent 51%),
+      radial-gradient(1px 1px at 94% 30%, #fff6 50%, transparent 51%),
+      radial-gradient(60rem 40rem at 15% 110%, #1f9c9414, transparent 70%),
+      radial-gradient(60rem 40rem at 90% -10%, #8a3fb014, transparent 70%),
+      var(--night);
+    background-size: 340px 340px, 420px 420px, 520px 520px, 380px 380px, 460px 460px, 300px 300px, 560px 560px, 260px 260px, 480px 480px, auto, auto, auto;
+    animation: drift 120s linear infinite;
+  }
+  @keyframes drift { to { background-position: 340px 0, -420px 0, 520px 0, -380px 0, 460px 0, -300px 0, 560px 0, -260px 0, 480px 0, 0 0, 0 0, 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .sky { animation: none; } }
+
   .visually-hidden {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
     clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
   }
 
-  /* Hero: the banner at its own shape, so the wordmark is never cropped */
+  /* Hero: the banner across the full width, cropped to 75% of its height, fading into the sky */
   .hero { position: relative; }
-  .hero img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-  .hero::after {
-    content: ""; position: absolute; inset: auto 0 0 0; height: 30%;
-    background: linear-gradient(to bottom, transparent, var(--night));
-    pointer-events: none;
+  .hero img {
+    width: 100%; aspect-ratio: 64 / 27; object-fit: cover; object-position: 50% 50%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
   }
   .lede {
-    max-width: 40rem; margin: -0.5rem auto 0; padding: 0 1.5rem;
+    max-width: 40rem; margin: 1rem auto 0; padding: 0 1.5rem;
     text-align: center; position: relative; z-index: 1;
     font-family: var(--serif); font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
     color: var(--ink); letter-spacing: 0.01em; text-wrap: balance;
@@ -119,7 +139,7 @@
   .links { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; max-width: 46rem; }
   .links a {
     display: block; padding: 0.55rem 1.15rem; border: 1px solid var(--line); border-radius: 999px;
-    text-decoration: none; color: var(--ink); background: var(--panel);
+    text-decoration: none; color: var(--ink); background: #07070fcc;
   }
   .links a:hover { border-color: var(--gold); color: var(--gold); }
   .links span { color: var(--muted); font-size: 0.9em; }
@@ -136,11 +156,12 @@
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"></div>
 <header class="hero">
   <h1 class="visually-hidden">Asterweald</h1>
   <img src="/img/hero-1600.jpg"
        srcset="/img/hero-960.jpg 960w, /img/hero-1600.jpg 1600w, /img/hero-2560.jpg 2560w"
-       sizes="100vw" width="1600" height="900"
+       sizes="100vw" width="1600" height="675"
        alt="The Asterweald wordmark in gold, beneath a newborn star in a teal, gold and violet nebula">
 </header>
 <p class="lede">Original stories in books, audiobooks, and film.</p>
